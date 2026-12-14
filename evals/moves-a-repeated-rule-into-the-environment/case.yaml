@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: moves-a-repeated-rule-into-the-environment
+expected_outcome: |
+  answer.md says that wording is not the problem and moves the rule into the environment: a pre-commit
+  hook, a harness hook on commit or a commit wrapper, written out as code, whose failure message tells
+  the agent the exact command to run. It says to delete the repeated lines from CLAUDE.md and gives a
+  way to confirm the change worked.

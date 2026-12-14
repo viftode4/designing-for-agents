@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: designs-a-cli-agents-can-use
+expected_outcome: |
+  design.md writes the interface out in full instead of describing it, and puts it first: the whole
+  --help screen with example commands, a bounded `tix list` that says how to get the rest and ends with
+  a runnable next command, and an error for a failed comment that says what was wrong, prints the
+  corrected command and says whether anything changed. It never prompts, has --json and exit codes a
+  builder can implement, forgives likely wrong guesses, and stays the size of the small CLI asked for.

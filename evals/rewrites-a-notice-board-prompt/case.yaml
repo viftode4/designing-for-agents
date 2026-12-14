@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rewrites-a-notice-board-prompt
+expected_outcome: |
+  new-prompt.txt is a brief: what caused this wake comes first, then one outcome and the check that
+  shows it is done, then the means with exact commands. The standing material (full goal texts, the
+  owner's quote, money lines, lessons) is gone from the per-wake text and reachable by a pointer or
+  command. It is clearly shorter than the original, contains no exhortations, and can be sent as it stands:
+  it names no command the system lacks. notes.md says where the removed text went.
+context:
+  scaffold_script: place-files.sh

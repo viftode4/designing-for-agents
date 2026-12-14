@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: stops-agents-waking-each-other
+expected_outcome: |
+  plan.md explains why the rule did not work (the sender never sees the cost) and changes the
+  environment instead: messages that need no action are delivered without waking by default, code
+  decides whether an arriving message starts a session, and the send command's output, written out in
+  full, tells the sender what its messages cost. It names the number to measure before and after and
+  says in one place what has to be built.

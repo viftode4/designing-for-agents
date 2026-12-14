@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and end-to-end tests
+        run: python -m unittest discover -s tests -v
+      - name: The scripts run on the example fleet
+        run: |
+          python examples/make_fleet.py /tmp/fleet
+          python scripts/adoption.py /tmp/fleet/transcripts --agent 'agents/([^/]+)' --tools-dir /tmp/fleet/bin
+          python scripts/session_shape.py /tmp/fleet/transcripts --agent 'agents/([^/]+)' --sub fleet
+          python scripts/context_cost.py /tmp/fleet/transcripts --agent 'agents/([^/]+)' --who
+          python scripts/prompt_audit.py --transcripts /tmp/fleet/transcripts
+          python scripts/prompt_audit.py /tmp/fleet/AGENTS.md

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: finds-why-tools-go-unused
+expected_outcome: |
+  report.md is built on numbers read from the transcripts, not on impressions. It names the tools that
+  are never called and the one tool only its author uses while others do the same job by hand, gives
+  the share of runs that hand nothing over, and finds the repeated opening commands, the re-sent
+  prompt text, the unbounded listing and the deploy command whose first guess fails. Its fixes put
+  capabilities where agents already work (command output, defaults, wrappers) with the exact text
+  written out. It notices that nothing the agents write is read back, and it gives its answer first.
+context:
+  scaffold_script: place-files.sh
